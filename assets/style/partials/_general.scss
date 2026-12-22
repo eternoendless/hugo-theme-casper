@@ -1,3 +1,5 @@
+@use "variables";
+
 .main-nav {
   position: relative;
   padding: 35px 40px;
@@ -407,7 +409,7 @@ body.nav-opened .menu-button {
 .post {
   position: relative;
   width: 80%;
-  max-width: $content-max-width;
+  max-width: variables.$content-max-width;
   margin: 4rem auto;
   padding-bottom: 4rem;
   word-wrap: break-word;
@@ -435,7 +437,7 @@ body.nav-opened .menu-button {
 
   /* limit post content width */
   &.post-single {
-    max-width: $post-max-width;
+    max-width: variables.$post-max-width;
   }
 }
 

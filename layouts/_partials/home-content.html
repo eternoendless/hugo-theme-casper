@@ -1,12 +1,12 @@
-    {{ if not ($.Scratch.Get "paginatedSections") }}
+    {{ if not ($.Store.Get "paginatedSections") }}
         {{ if .Site.Params.paginatedsections }}
-            {{ $.Scratch.Set "paginatedSections" .Site.Params.paginatedsections }}
+            {{ $.Store.Set "paginatedSections" .Site.Params.paginatedsections }}
         {{ else }}
-            {{ $.Scratch.Set "paginatedSections" "posts" }}
+            {{ $.Store.Set "paginatedSections" "posts" }}
         {{ end }}
     {{ end }}
 
-    {{ $list := where .Site.RegularPages "Section" "in" ($.Scratch.Get "paginatedSections") }}
+    {{ $list := where .Site.RegularPages "Section" "in" ($.Store.Get "paginatedSections") }}
     {{ $list := where $list "Section" "!=" "" }}
     {{ $paginator := .Paginate ( $list ) }}
 

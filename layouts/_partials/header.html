@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{.Site.LanguageCode}}">
+<html lang="{{.Site.Language.Locale}}">
 <head>
 
     <meta charset="utf-8" />
@@ -55,7 +55,7 @@
     <link rel="shortcut icon" href="{{ "images/favicon.ico" | relURL}}">
     <link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL}}" />
 
-    {{ $style := resources.Get "style/main.scss" | toCSS (dict "outputStyle" "compressed" "enableSourceMap" true) | fingerprint }}
+    {{ $style := resources.Get "style/main.scss" | css.Sass (dict "outputStyle" "compressed" "enableSourceMap" true) | fingerprint }}
     <link rel="stylesheet" type="text/css" href="{{ $style.Permalink | relURL }}" />
 
     {{ range .Site.Params.customCSS }}
@@ -79,7 +79,7 @@
       {{ if not .IsHome }}
           <link href="{{ "index.xml" | relURL}}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" />
       {{ end }}
-      {{if .IsNode}}
+      {{if .IsBranch}}
       <link href="{{ with .OutputFormats.Get "RSS" }} {{ .RelPermalink }} {{ end }}" rel="alternate" type="application/rss+xml" title="{{ if not .IsHome }}{{ .Title }} &middot; {{ end }}{{ .Site.Title }}" />
       {{end}}
     {{end}}
