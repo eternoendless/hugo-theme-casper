@@ -1,16 +1,16 @@
-<aside class="read-next">
-  {{ with .NextInSection }}
-      <a class="read-next-story" style="{{ if .Params.image }}background-image: url({{ .Params.image | relURL }}){{ else }}no-cover{{ end }}" href="{{ .RelPermalink }}">
-          <section class="post">
-              <h2>{{.Title}}</h2>
-          </section>
+{{ if or .NextInSection .PrevInSection }}
+<aside class="read-next site-container" aria-label="Further reading">
+  {{ range slice (dict "page" .NextInSection "label" "Read this next") (dict "page" .PrevInSection "label" "You might enjoy") }}
+    {{ $label := .label }}
+    {{ with .page }}
+      <a class="read-next-story" href="{{ .RelPermalink }}">
+        <div class="read-next-content">
+          <span class="read-next-label">{{ $label }}</span>
+          <h2>{{ .Title }}</h2>
+        </div>
+        {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
       </a>
-  {{ end }}
-  {{ with .PrevInSection }}
-      <a class="read-next-story prev" style="{{ if .Params.image }}background-image: url({{ .Params.image  | relURL}}){{ else }}no-cover{{ end }}" href="{{ .RelPermalink }}">
-          <section class="post">
-              <h2>{{.Title}}</h2>
-          </section>
-      </a>
+    {{ end }}
   {{ end }}
 </aside>
+{{ end }}

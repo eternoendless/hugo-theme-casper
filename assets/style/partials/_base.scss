@@ -1,3 +1,5 @@
+@use "variables" as v;
+
 html {
   height: 100%;
   max-height: 100%;
@@ -12,7 +14,7 @@ body {
   letter-spacing: 0.01rem;
   font-size: 1.8rem;
   line-height: 1.75em;
-  color: #292929;
+  color: v.$ink;
   -webkit-font-feature-settings: 'kern' 1;
   -moz-font-feature-settings: 'kern' 1;
   -o-font-feature-settings: 'kern' 1;
@@ -32,7 +34,7 @@ h4, h5, h6 {
   -webkit-font-feature-settings: 'dlig' 1, 'liga' 1, 'lnum' 1, 'kern' 1;
   -moz-font-feature-settings: 'dlig' 1, 'liga' 1, 'lnum' 1, 'kern' 1;
   -o-font-feature-settings: 'dlig' 1, 'liga' 1, 'lnum' 1, 'kern' 1;
-  color: #2E2E2E;
+  color: v.$heading;
   line-height: 1.15em;
   margin: 0 0 0.4em 0;
   font-family: "Open Sans", sans-serif;
@@ -42,7 +44,7 @@ h4, h5, h6 {
 h1 {
   font-size: 5rem;
   letter-spacing: -2px;
-  text-indent: -3px;
+  text-indent: 0;
 }
 
 h2 {
@@ -67,7 +69,7 @@ h6 {
 }
 
 a {
-  color: #4A4A4A;
+  color: v.$accent;
   transition: color 0.3s ease;
 
   &:hover {
@@ -269,3 +271,7 @@ margin on the iframe, cause it breaks stuff. */
 .fluid-width-video-wrapper iframe {
   margin: 0;
 }
+
+:focus-visible { outline: 2px solid v.$accent; outline-offset: 3px; }
+
+[hidden] { display: none !important; }

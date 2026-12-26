@@ -1,10 +1,37 @@
 {{/* List of tags */}}
 {{ define "main" }}
-{{ partial "list-header.html" . }}
-
-<main class="content content-list" role="main">
-	{{ range .Pages.ByTitle }}
-		{{ partial "taxonomy-li.html" . }}
-	{{ end }}
+<main id="content" class="content content-list site-container">
+  {{ partial "list-header.html" . }}
+  {{ $topics := .Pages.ByTitle }}
+  {{ $featured := slice }}
+  {{ if eq .Data.Plural "tags" }}
+    {{ range .Site.Params.mainTopics }}
+      {{ with $.Site.GetPage (printf "/tags/%s" (. | urlize)) }}
+        {{ $featured = $featured | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $featured }}
+    {{ $tagData := hugo.Data.tags | default (dict) }}
+    <section class="topic-index-group topic-index-featured" aria-labelledby="main-topics">
+      <h2 class="topic-index-heading" id="main-topics">Main topics</h2>
+      <ul class="topic-index-list" role="list">
+        {{ range . }}
+          {{ $tag := index $tagData (.Data.Term | urlize) | default (dict) }}
+          {{ partial "taxonomy-li.html" (dict "page" . "description" ($tag.index_description | default "")) }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  {{ with complement $featured $topics }}
+    <section class="topic-index-group"{{ if $featured }} aria-labelledby="more-topics"{{ end }}>
+      {{ if $featured }}<h2 class="topic-index-heading" id="more-topics">More topics</h2>{{ end }}
+      <ul class="topic-index-list" role="list">
+        {{ range . }}
+          {{ partial "taxonomy-li.html" (dict "page" .) }}
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
 </main>
 {{ end }}

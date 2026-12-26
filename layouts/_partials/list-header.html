@@ -1,45 +1,11 @@
-{{ $cover := .Params.cover | default .Site.Params.cover }}
-{{ if $cover }}
-  {{ $coverURL := $cover }}
-  {{ if not (or (hasPrefix $cover "http://") (hasPrefix $cover "https://")) }}
-    {{ $coverURL = $cover | relURL }}
+<header class="list-header">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ $description := .Params.description }}
+  {{ if and (not $description) (eq .Kind "term") }}
+    {{ $description = partial "tag-description.html" . }}
   {{ end }}
-  <header class="main-header tag-head" style="background-image: url({{ $coverURL }})">
-{{ else }}
-  <header class="main-header tag-head no-cover">
-{{ end }}
-    {{ partial "nav.html" . }}
-
-    <div class="vertical">
-        <div class="main-header-content inner">
-            {{ if eq .Kind "term" }}
-            <div class="page-eyebrow">
-                All my articles about
-            </div>
-            {{ end }}
-            <h1 class="page-title">{{ .Title }}</h1>
-            {{ if gt .Paginator.PageNumber 1 }}
-            <div class="page-description">
-                Page {{ .Paginator.PageNumber }}
-            </div>
-            {{ else }}
-                {{ $description := .Params.description }}
-                {{ if and (not $description) (eq .Kind "term") }}
-                    {{ $description = partial "tag-description.html" . }}
-                {{ end }}
-                {{ with $description }}
-                <h2 class="page-description">
-                    {{ . }}
-                </h2>
-                {{ end }}
-            {{ end  }}
-            {{ if and (eq .Kind "term") (eq .Data.Plural "tags") }}
-            <nav class="tag-navigation" aria-label="Topic navigation">
-                <a href="{{ "tags/" | relURL }}">Browse all topics</a>
-                <span aria-hidden="true">&middot;</span>
-                <a href="{{ .Site.Home.RelPermalink }}">Home</a>
-            </nav>
-            {{ end }}
-        </div>
-    </div>
+  {{ with $description }}<p class="page-description">{{ . }}</p>{{ end }}
+  {{ if and (eq .Kind "term") (eq .Data.Plural "tags") }}
+    <a class="about-link" href="{{ "/tags/" | relURL }}">Explore all topics <span aria-hidden="true">→</span></a>
+  {{ end }}
 </header>

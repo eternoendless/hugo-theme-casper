@@ -1,13 +1,8 @@
-<article class="post tags">
-    <div class="post-list-item">
-        <div class="post-list-content">
-            <header class="post-header">
-                <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-            </header>
-            <footer class="post-meta">
-                {{ $articleCount := len .Pages }}
-                <span>{{ $articleCount }} {{ if eq $articleCount 1 }}article{{ else }}articles{{ end }}</span>
-            </footer>
-        </div>
-    </div>
-</article>
+{{ $articleCount := len .page.Pages }}
+<li>
+  <a class="topic-index-link" href="{{ .page.RelPermalink }}">
+    <span class="topic-index-name">{{ .page.LinkTitle }}</span>
+    <span class="topic-index-count">{{ $articleCount }} {{ if eq $articleCount 1 }}article{{ else }}articles{{ end }}</span>
+    {{ with .description }}<span class="topic-index-description">{{ . }}</span>{{ end }}
+  </a>
+</li>

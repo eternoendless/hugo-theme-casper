@@ -1,0 +1,28 @@
+<article class="post post-list-entry">
+  <div class="post-list-item">
+    <div class="post-list-content">
+      <header class="post-header">
+        {{ if and .home (not .archive) }}
+          <h3 class="post-title"><a href="{{ .data.url }}">{{ .data.title }}</a></h3>
+        {{ else }}
+          <h2 class="post-title"><a href="{{ .data.url }}">{{ .data.title }}</a></h2>
+        {{ end }}
+      </header>
+      {{ if or .data.summary .template }}
+        <p class="post-excerpt">{{ .data.summary }}</p>
+      {{ end }}
+      <footer class="post-meta">
+        {{ if and (not .hideTag) (or .data.tag .template) }}
+          <a class="post-topic" href="{{ .data.tagURL }}">{{ if and .home .data.tag }}#{{ end }}{{ .data.tag }}</a>
+        {{ end }}
+        <time class="post-date" datetime="{{ .data.datetime }}">{{ .data.date }}</time>
+        <span class="post-reading-time">{{ .data.readingTime }} min read</span>
+      </footer>
+    </div>
+    {{ if or .data.image .template }}
+      <a class="post-list-thumbnail" href="{{ .data.url }}" tabindex="-1" aria-hidden="true">
+        <img{{ with .data.image }} src="{{ . }}"{{ end }} alt="" loading="lazy">
+      </a>
+    {{ end }}
+  </div>
+</article>

@@ -1,37 +1,37 @@
 /* Import the font files */
 @font-face {
   font-family: 'Open Sans';
-  src: local('Open Sans'), local('OpenSans'), url('../fonts/Open_Sans/OpenSans-Regular.ttf') format('truetype');
+  src: url('../fonts/Open_Sans/OpenSans-Regular.ttf') format('truetype');
   font-weight: normal; font-style: normal;
 }
 
 @font-face {
   font-family: 'Open Sans';
-  src: local('Open Sans Bold'), local('OpenSans-Bold'), url('../fonts/Open_Sans/OpenSans-Bold.ttf') format('truetype');
+  src: url('../fonts/Open_Sans/OpenSans-Bold.ttf') format('truetype');
   font-weight: bold; font-style: normal;
 }
 
 @font-face {
   font-family: 'Merriweather';
-  src: local('Merriweather Light'), local('Merriweather-Light'), url('../fonts/Merriweather/Merriweather-Light.ttf') format('truetype');
-  font-weight: light; font-style: normal;
+  src: url('../fonts/Merriweather/Merriweather-Light.ttf') format('truetype');
+  font-weight: normal; font-style: normal;
 }
 
 @font-face {
   font-family: 'Merriweather';
-  src: local('Merriweather Light Italic'), local('Merriweather-LightItalic'), url('../fonts/Merriweather/Merriweather-LightItalic.ttf') format('truetype');
-  font-weight: light; font-style: italic;
+  src: url('../fonts/Merriweather/Merriweather-LightItalic.ttf') format('truetype');
+  font-weight: normal; font-style: italic;
 }
 
 @font-face {
   font-family: 'Merriweather';
-  src: local('Merriweather Bold'), local('Merriweather-Bold'), url('../fonts/Merriweather/Merriweather-Bold.ttf') format('truetype');
+  src: url('../fonts/Merriweather/Merriweather-Bold.ttf') format('truetype');
   font-weight: bold; font-style: normal;
 }
 
 @font-face {
   font-family: 'Merriweather';
-  src: local('Merriweather Bold Italic'), local('Merriweather-BoldItalic'), url('../fonts/Merriweather/Merriweather-BoldItalic.ttf') format('truetype');
+  src: url('../fonts/Merriweather/Merriweather-BoldItalic.ttf') format('truetype');
   font-weight: bold; font-style: italic;
 }
 

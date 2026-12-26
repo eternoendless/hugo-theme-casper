@@ -1,8 +1,7 @@
 {{/* List of articles within a section (eg. "posts") */}}
 {{ define "main" }}
-{{ partial "list-header.html" . }}
-
-<main class="content content-list" role="main">
+<main id="content" class="content content-list site-container">
+    {{ partial "list-header.html" . }}
 	{{ $context := . }}
     {{ range .Paginator.Pages }}
     	{{ partial "li.html" (dict "context" $context "page" . ) }}

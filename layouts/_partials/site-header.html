@@ -1,6 +1,12 @@
-<div class="main-header-content inner">
-    <div class="main-header-image"><a href="{{ ref . "/about" }}" title="About {{ .Site.Params.author }}"><img src="{{ .Site.Params.authoravatar | relURL }}" alt="{{ .Site.Params.author }}'s picture"></a></div>
-    <h1 class="page-title">{{ .Site.Title }}</h1>
-    <h2 class="page-description">{{ .Site.Params.description }}</h2>
-    {{ partial "social.html" . }}
-</div>
+<header class="home-header">
+  <div class="home-introduction">
+    <h1 class="page-title">{{ .Site.Params.description | default .Site.Title }}</h1>
+    {{ with .Site.Params.authorBio }}<p class="page-description">{{ . }}</p>{{ end }}
+    {{ with .Site.GetPage "/about" }}
+      <a class="about-link" href="{{ .RelPermalink }}">About me <span aria-hidden="true">→</span></a>
+    {{ end }}
+  </div>
+  {{ with .Site.Params.authoravatar }}
+    <img class="home-portrait" src="{{ . | relURL }}" alt="{{ $.Site.Params.author | default $.Site.Title }}" width="192" height="192">
+  {{ end }}
+</header>

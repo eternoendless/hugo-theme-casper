@@ -1,71 +1,53 @@
 {{ define "main" }}
-{{if .Params.image}}
-    {{ $imgURL := .Params.image }}
-    {{if and (not (hasPrefix .Params.image "http://")) (not (hasPrefix .Params.image "https://"))}}
-        {{ $imgURL := $imgURL | relURL }}
+{{ $summary := .RawSummary | default .Params.excerpt | default .Description }}
+<main id="content" class="content content-single">
+  <article class="article-page">
+    {{ with .Params.image }}
+      <header class="article-cover" style="background-image: url({{ . | relURL }})">
+        <div class="site-container article-cover-content">
+          {{ with $.GetTerms "tags" }}
+            {{ $topic := index . 0 }}
+            <a class="cover-topic" href="{{ $topic.RelPermalink }}">{{ $topic.LinkTitle }}</a>
+          {{ end }}
+          <h1 class="post-title">{{ $.Title }}</h1>
+          {{ with $summary }}<p class="cover-summary">{{ . | plainify }}</p>{{ end }}
+        </div>
+      </header>
     {{ end }}
-  <header class="main-header post-head" style="background-image: url({{ $imgURL }})">
-    {{ partial "nav.html" . }}
-      <div class="main-header-content vertical">
-          <h1 class="post-title">{{.Title}}</h1>
-      </div>
-  </header>
-{{else}}
-  <header class="main-header post-head no-cover">
-    {{ partial "nav.html" . }}
-  </header>
-{{ end }}
-
-<main class="content content-single" role="main">
-
-  <article class="post post-single {{ .Section }}">
-
-    <header class="post-header">
+    <div class="post post-single">
+      <header class="post-header">
         {{ if not .Params.image }}
-        <h1 class="post-title">{{.Title}}</h1>
+          <h1 class="post-title">{{ .Title }}</h1>
+          {{ with $summary }}<p class="post-description">{{ . | plainify }}</p>{{ end }}
         {{ end }}
-        {{ with .Description }}
-        <small>{{.}}</small>
+        {{ if eq .Section "post" }}
+          <div class="post-meta">
+            <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
         {{ end }}
-
-        {{ if eq .Section "post"}}
-        <section class="post-meta">
-          <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}">
-            {{- .Date.Format "Jan 2, 2006" -}}
-          </time>
-          <span>{{ .ReadingTime }} min read</span>
-        </section>
-        {{end}}
-    </header>
-
-    <section class="post-content">
-      {{ .Content }}
-    </section>
-
-
-  {{ if eq .Section "post"}}
-  <footer class="post-footer">
-
-    {{ if .Params.tags }}
-    <section class="labels">
-      <span>Topics:</span>
-      {{ range sort .Params.tags -}}
-        <span class="post-tag small"><a href="{{$.Site.BaseURL}}/tags/{{ . | urlize }}/">#{{ . }}</a></span>
-      {{ end }}
+      </header>
+      <section class="post-content">
+        {{ .Content }}
       </section>
-    {{ end }}
-
-    {{ partial "author.html" . }}
-
-    {{ partial "disqus.html" . }}
-
-  </footer>
-  {{ end }}
-</article>
-
+      {{ if eq .Section "post" }}
+        <footer class="post-footer">
+          {{ with .GetTerms "tags" }}
+            <nav class="labels" aria-label="Article topics">
+              <span>Topics:</span>
+              <div class="topic-chips">
+                {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+              </div>
+            </nav>
+          {{ end }}
+          {{ partial "author.html" . }}
+          {{ partial "disqus.html" . }}
+        </footer>
+      {{ end }}
+    </div>
+  </article>
 </main>
-
-{{if not .Params.hideSuggestions }}
+{{ if not .Params.hideSuggestions }}
   {{ partial "suggestions.html" . }}
 {{ end }}
 {{ end }}

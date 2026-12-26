@@ -21,6 +21,7 @@
    ========================================================================== */
 
 @use "partials/utilities";
+@use "partials/site-navigation";
 
 /* ==========================================================================
    4. General - The main styles for the the theme
@@ -28,6 +29,8 @@
 
 @use "partials/main-header";
 @use "partials/general";
+@use "partials/discovery";
+@use "partials/topic-index";
 
 /* ==========================================================================
    5. Single Post - When you click on an individual post

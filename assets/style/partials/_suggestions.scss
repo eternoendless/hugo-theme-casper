@@ -1,160 +1,55 @@
+@use "variables" as v;
+
 .read-next {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: stretch;
-  -webkit-align-items: stretch;
-  -ms-flex-align: stretch;
-  align-items: stretch;
-  background: #222;
+  max-width: calc(v.$post-max-width + 2 * v.$mobile-gutter);
+  padding-inline: v.$mobile-gutter;
+  display: grid;
+  gap: 16px;
 }
 
 .read-next-story {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-flex: 1;
-  -webkit-flex-grow: 1;
-  -ms-flex-positive: 1;
-  flex-grow: 1;
-  min-width: 50%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid v.$divider;
+  color: v.$heading;
   text-decoration: none;
-  position: relative;
-  text-align: center;
-  color: #fff;
-  overflow: hidden;
-  background: #222 no-repeat center center;
-  background-size: cover;
 
-  &:hover {
-    &:before {
-      background: rgba(0, 0, 0, 0.8);
-      transition: all 0.2s ease;
-    }
+  &:hover h2, &:focus-visible h2 { color: v.$accent; text-decoration: underline; text-underline-offset: 4px; }
 
-    .post:before {
-      color: #222;
-      background: #fff;
-      transition: all 0.2s ease;
-    }
-  }
-
-  &:before {
-    content: "";
+  img {
     display: block;
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: rgba(0, 0, 0, 0.7);
-    transition: all 0.5s ease;
-  }
-
-  .post {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-    border-bottom: none;
-
-    &:before {
-      content: "Read This Next";
-      padding: 4px 10px 5px;
-      text-transform: uppercase;
-      font-size: 1.1rem;
-      font-family: "Open Sans", sans-serif;
-      color: rgba(255, 255, 255, 0.8);
-      border: rgba(255, 255, 255, 0.5) 1px solid;
-      border-radius: 4px;
-      transition: all 0.5s ease;
-    }
-  }
-
-  &.prev .post:before {
-    content: "You Might Enjoy";
+    flex: 0 0 148px;
+    width: 148px;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+    border-radius: 5px;
   }
 
   h2 {
-    margin-top: 1rem;
-    color: #fff;
-  }
-
-  p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  /* Special styles for posts with no cover images */
-  &.no-cover {
-    background: #f5f8fa;
-
-    &:before {
-      display: none;
-    }
-
-    .post:before {
-      color: rgba(0, 0, 0, 0.5);
-      border-color: rgba(0, 0, 0, 0.2);
-    }
-
-    h2 {
-      color: rgba(0, 0, 0, 0.8);
-    }
-
-    p {
-      color: rgba(0, 0, 0, 0.5);
-    }
-
-    /* if there are two posts without covers, put a border between them */
-    + .read-next-story.no-cover {
-      border-left: rgba(0, 0, 100, 0.04) 1px solid;
-      -webkit-box-sizing: border-box;
-      -moz-box-sizing: border-box;
-      box-sizing: border-box;
-    }
+    margin: 6px 0 0;
+    font: 700 2.2rem/1.35 v.$serif;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
 }
 
-/* Correctly position site-footer when next to the .read-next container */
-.read-next + .site-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
+.read-next-content { min-width: 0; }
+
+.read-next-label {
+  display: block;
+  font: 700 1.3rem/1.5 v.$sans;
+  color: v.$accent;
 }
 
-@media only screen and (max-width: 900px) {
-  .read-next {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -webkit-flex-direction: column;
-    -ms-flex-direction: column;
-    flex-direction: column;
-    /*margin-top: 4rem;*/
-    margin-top: 0;
+@media (max-width: 650px) {
+  .read-next-story {
+    gap: 14px;
 
-    p {
-      display: none;
-    }
-  }
-
-  .read-next-story.no-cover + .read-next-story.no-cover {
-    border-top: rgba(0,0,100,0.06) 1px solid;
-    border-left: none;
-  }
-}
-
-
-@media only screen and (max-width: 500px) {
-  .read-next {
-    margin-top: 0;
-    margin-bottom: -37px;
-    padding-bottom: 37px;
-
-    .post {
-      width: 100%;
-    }
+    img { flex-basis: 100px; width: 100px; }
+    h2 { font-size: 1.8rem; }
   }
 }

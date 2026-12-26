@@ -1,28 +1,41 @@
-    {{ if not ($.Store.Get "paginatedSections") }}
-        {{ if .Site.Params.paginatedsections }}
-            {{ $.Store.Set "paginatedSections" .Site.Params.paginatedsections }}
-        {{ else }}
-            {{ $.Store.Set "paginatedSections" "posts" }}
-        {{ end }}
+{{ $sections := .Site.Params.paginatedSections | default (slice "post" "posts") }}
+{{ $posts := where .Site.RegularPages "Section" "in" $sections }}
+{{ $paginator := .Paginate $posts }}
+{{ $firstPage := eq $paginator.PageNumber 1 }}
+{{ if $firstPage }}
+  {{ partial "site-header.html" . }}
+{{ end }}
+{{ $entries := slice }}
+{{ range $posts }}
+  {{ $data := partial "post-card-data.html" . }}
+  {{ $entries = $entries | append (merge $data (dict "text" .Plain "tags" (.Params.tags | default slice))) }}
+{{ end }}
+{{ $searchIndex := resources.FromString "search-index.json" ($entries | jsonify) | fingerprint }}
+<section class="article-list" aria-labelledby="latest-articles">
+  <header class="article-list-heading{{ if not $firstPage }} archive-header{{ end }}">
+    {{ if $firstPage }}
+      <h2 class="latest-heading" id="latest-articles">Latest articles</h2>
+    {{ else }}
+      <h1 class="page-title" id="latest-articles">Articles</h1>
     {{ end }}
-
-    {{ $list := where .Site.RegularPages "Section" "in" ($.Store.Get "paginatedSections") }}
-    {{ $list := where $list "Section" "!=" "" }}
-    {{ $paginator := .Paginate ( $list ) }}
-
-    {{ if gt $paginator.PageNumber 1}}
-        {{ with $paginator }}
-        <div class="extra-pagination inner">
-            <nav class="pagination" role="navigation">
-                <span class="page-number">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
-            </nav>
-        </div>
-        {{ end }}
+    {{ partial "discovery.html" $searchIndex.RelPermalink }}
+    <p class="search-status" role="status"></p>
+  </header>
+  <div id="latest-posts">
+    {{ if not $firstPage }}
+      <p class="archive-page-count">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</p>
     {{ end }}
-    
-    {{ $context := . }}
     {{ range $paginator.Pages }}
-        {{ partial "li.html" (dict "context" $context "page" . ) }}
+      {{ partial "li.html" (dict "context" $ "page" . "archive" (not $firstPage)) }}
     {{ end }}
-
     {{ partial "pagination.html" $paginator }}
+  </div>
+  <div id="search-results" hidden>
+    <div class="search-matches"></div>
+  </div>
+  <template id="search-result-template">
+    {{ partial "post-card.html" (dict "data" (dict "title" "" "url" "" "image" "" "summary" "" "tag" "" "tagURL" "" "date" "" "datetime" "" "readingTime" 0) "home" true "archive" (not $firstPage) "template" true) }}
+  </template>
+</section>
+{{ $searchScript := resources.Get "js/search.js" | fingerprint }}
+<script src="{{ $searchScript.RelPermalink }}" defer></script>

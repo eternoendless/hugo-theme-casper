@@ -1,24 +1,27 @@
-<div class="nav">
-    <h3 class="nav-title">Menu</h3>
-    <a href="#" class="nav-close">
-        <span class="hidden">Close</span>
+<header class="site-navigation">
+  <nav class="site-container navigation-inner" aria-label="Main navigation">
+    <a class="site-wordmark" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ .Site.Title }} — home">
+      {{ $wordmark := .Site.Params.wordmark | default .Site.Title }}
+      {{ if hasSuffix $wordmark ".com" }}{{ strings.TrimSuffix ".com" $wordmark }}<span>.com</span>{{ else }}{{ $wordmark }}{{ end }}
     </a>
-    <ul>
-        {{ $currentNode := . }}
-        {{with .Site.Menus.main}}
-        {{ range sort . "Weight" "asc"}}
-            {{.Pre}}
-            <li class="nav-opened{{if or ($currentNode.IsMenuCurrent "main" .) ($currentNode.HasMenuCurrent "main" .)}} nav-current{{end}}" role="presentation">
-            	<a href="{{.URL}}">{{.Name}}</a>
-            </li>
-        {{end}}
-        {{end}}
-    </ul>
-
-    {{ if .Site.Params.RelPermalink}}
-    <a class="subscribe-button icon-feed" href="{{ with .OutputFormats.Get "RSS" }} {{ .RelPermalink }} {{ end }}">Subscribe</a> </div>
-    {{else}}
-    <a class="subscribe-button icon-feed" href="{{if .IsBranch}}{{ with .OutputFormats.Get "RSS" }} {{ .Permalink }} {{ end }}{{else}}{{"index.xml" | relURL}}{{end}}">Subscribe</a>
-    {{end}}
-</div>
-<span class="nav-cover"></span>
+    <div class="navigation-links">
+      {{ range .Site.Menus.main }}
+        {{ if hasPrefix .URL "/" }}
+          {{ $current := or (eq (.URL | relURL) $.RelPermalink) ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+          {{ if eq .Identifier "home" }}
+            {{ $current = or $.IsHome (eq $.Section "post") (eq $.Section "posts") }}
+          {{ else if eq .Identifier "topics" }}
+            {{ $current = and (in (slice "taxonomy" "term") $.Kind) (eq $.Data.Plural "tags") }}
+          {{ end }}
+          {{ $classes := slice }}
+          {{ if eq .Identifier "home" }}{{ $classes = $classes | append "navigation-articles" }}{{ end }}
+          {{ if $current }}{{ $classes = $classes | append "is-current" }}{{ end }}
+          <a href="{{ .URL | relURL }}"{{ with $classes }} class="{{ delimit . " " }}"{{ end }}{{ if $current }} aria-current="{{ if eq .URL $.RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      {{ end }}
+      {{ with .Site.Params.linkedinName }}
+        <a class="navigation-external" href="https://www.linkedin.com/in/{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon-linkedin" aria-hidden="true"></span></a>
+      {{ end }}
+    </div>
+  </nav>
+</header>
